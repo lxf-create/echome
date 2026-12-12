@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>欢迎回家</title>
+<link rel="stylesheet" href="/door.css">
+<main>
+  <figure class="porch" aria-hidden="true">
+    <div class="lamp"></div>
+    <div class="door"><span>Yan &amp; Fi</span><i></i></div>
+    <div class="cat"><i></i><b></b><span>z z</span></div>
+    <div class="step"></div>
+  </figure>
+  <section aria-labelledby="welcome">
+    <p class="moon" aria-hidden="true">☾</p>
+    <h1 id="welcome">欢迎回家</h1>
+    <p>灯亮着，示例宠物睡着了，助手在等你。</p>
+    <form method="post" action="/login">
+      <label for="key">输入小家的钥匙</label>
+      <input id="key" name="password" type="password" autocomplete="current-password" maxlength="256" required placeholder="输入小家的钥匙">
+      <label class="remember"><input type="checkbox" name="remember" value="yes">在这台设备记住我 30 天</label>
+      {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+      <button type="submit">回家 ♡</button>
+    </form>
+  </section>
+</main>
+</html>

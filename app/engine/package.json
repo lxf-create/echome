@@ -1,0 +1,15 @@
+{
+  "name": "guyan-chat",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check ../internal-server.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "undici": "7.30.1"
+  }
+}

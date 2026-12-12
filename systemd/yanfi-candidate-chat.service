@@ -1,0 +1,27 @@
+[Unit]
+Description=Yanfi SIWC chat candidate
+After=network.target
+
+[Service]
+User=yanfi-chat
+WorkingDirectory=/opt/yan-fi-release/app
+EnvironmentFile=/etc/yanfi-candidate/node.env
+Environment=GUYAN_CHAT_DATA=/var/lib/yanfi-candidate-chat
+LoadCredentialEncrypted=internal-key:/etc/credstore.encrypted/yanfi-chat-internal.cred
+Environment=GUYAN_INTERNAL_KEY_FILE=%d/internal-key
+StateDirectory=yanfi-candidate-chat
+StateDirectoryMode=0700
+LoadCredentialEncrypted=siwc-state-key:/etc/credstore.encrypted/yanfi-siwc-state.cred
+UMask=0077
+ExecStart=/opt/yan-fi-runtime/node/bin/node internal-server.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+StandardOutput=journal
+StandardError=journal

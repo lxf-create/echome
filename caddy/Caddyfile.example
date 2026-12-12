@@ -1,0 +1,12 @@
+https://yanfi.example.invalid {
+    @private path /conversations* /search /oauth* /api/oauth* /api/memory* /private* /__* /debug* /.env* *.sqlite *.sqlite3 *.dpapi *.enc
+    respond @private 404
+    reverse_proxy 127.0.0.1:18766 {
+        flush_interval -1
+        transport http {
+            dial_timeout 3s
+            response_header_timeout 15s
+            compression off
+        }
+    }
+}
