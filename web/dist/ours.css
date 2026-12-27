@@ -1,0 +1,84 @@
+body :is([data-room=dates],[data-room=close],[data-room=moon],[data-room=settings]){max-width:640px;margin-inline:auto;color:var(--mist-ink);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body :is([data-room=dates],[data-room=close],[data-room=moon],[data-room=settings]) :is(h1,h2),body.mist-standalone main h1{font-weight:450;letter-spacing:.045em;font-size:clamp(22px,5vw,26px)}
+#dates{margin:12px auto;padding:0;background:none;border:none;box-shadow:none}
+#date-total{display:block;font-size:23px;font-weight:450;margin:30px 0 6px;color:var(--mist-accent)}
+#next-anniversary{margin:0 0 20px;font-size:14px}
+#date-list{display:block;border-left:1px solid var(--mist-line);margin:24px 0 24px 8px}
+#date-list .date{display:grid;position:relative;grid-template-columns:1fr auto;align-items:center;padding:12px 0 16px 23px;gap:5px;background:none;box-shadow:none;border:0;text-align:left;overflow:visible;overflow-wrap:anywhere}
+#date-list .date:before{content:'';position:absolute;top:20px;left:-5px;width:9px;height:9px;border-radius:50%;background:var(--mist-accent);box-shadow:0 0 0 5px var(--mist-tint)}
+#date-list strong{grid-area:1/2/3/3;font-weight:400;font-size:22px;color:var(--mist-accent)}
+#date-list small,.us-pref small,[data-room=moon] small,[data-room=close] small{font-size:13px;color:var(--mist-muted);line-height:1.7}
+[data-room=moon],[data-room=close]{text-align:center}
+[data-room=moon]>p{font-size:14px;color:var(--mist-muted)}
+.cat-actions,[data-room=close] .quick{display:flex;gap:8px;justify-content:center;margin:12px auto;flex-wrap:wrap}
+body .cat-actions button,body [data-room=close] .quick button{background:var(--mist-tint);color:var(--mist-ink);font-size:14px;padding:10px 14px;min-height:44px;border-radius:28px;box-shadow:none}
+.cat-actions button:disabled{opacity:.63}
+.embrace-mark{font:76px/1.45 Georgia;color:#b77383}
+[data-room=close] .affection{max-width:400px;margin:0 auto 22px;padding:18px;background:var(--mist-glass);border-radius:28px;box-shadow:none}
+[data-room=close] .affection-heading{display:grid;justify-content:center;gap:8px}
+[data-room=close] #affection-title{font-size:18px}
+[data-room=close] .affection-counts{display:flex;justify-content:space-around}
+#close-reply{min-height:3em;font-size:15px}
+body [data-room=settings] details.us-pref{display:block;max-width:100%;margin:0;padding:0 4px;border:0;border-bottom:1px solid var(--mist-line);box-shadow:none;border-radius:0;background:none;scroll-margin-top:64px}
+body [data-room=settings] details.us-pref[open]{padding-bottom:18px}
+body [data-room=settings] details.us-pref>summary{display:flex;justify-content:space-between;align-items:center;list-style:none;min-height:58px;cursor:pointer;font-size:16px;font-weight:450;color:var(--mist-ink);background:none}
+.us-pref>summary::-webkit-details-marker{display:none}
+.us-pref>summary:after{content:'›';font-size:21px;color:var(--mist-muted);transition:transform var(--mist-time)}
+.us-pref[open]>summary:after{transform:rotate(90deg)}
+.us-pref>a,.us-pref>small{display:block;padding:10px 0;text-decoration:none;color:var(--mist-muted)}
+.us-pref .theme-tools{margin:0}
+body .us-pref h2{font-size:17px}
+.us-pref .settings-actions{margin-top:10px}
+body.mist-standalone main{max-width:680px;margin:20px auto 60px;color:var(--mist-ink)}
+body.mist-standalone main section{border-color:var(--mist-line);background:none;box-shadow:none}
+.space-daily #summary,.touch-info,.space-daily #device{border-radius:16px;padding:14px;background:var(--mist-field);color:var(--mist-accent);font-size:15px}
+.space-daily #timeline .hour{background:var(--mist-field);border-radius:7px}
+.space-daily #timeline .used{background:var(--mist-tint)}
+.space-daily #apps:empty:before{content:'暂无应用记录';color:var(--mist-muted)}
+.space-daily main h2{font-weight:450;font-size:20px}
+.space-touch main .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.space-touch .controls select{width:100%;min-width:0}
+body main .room-page:is([data-room=dates],[data-room=moon],[data-room=close],[data-room=settings]){background:transparent!important;border:none!important;box-shadow:none!important;padding-inline:clamp(4px,2vw,18px);padding-top:6px}
+body main [data-room=settings] details.us-pref:not([open]){margin:0!important;padding:0 4px!important;border:0!important;border-bottom:1px solid var(--mist-line)!important;background:transparent!important;border-radius:0!important}
+body .cat-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+body .cat-actions button{padding:9px 2px;font-size:13px}
+body .cat-actions button:disabled{background:transparent}
+body.space-touch .controls>label:not(.check){display:grid;gap:4px}
+body.space-daily main h3{font-size:16px;font-weight:500}
+body.space-daily main section{border-color:var(--mist-line)}
+body.mist-standalone{background:var(--mist-field)}
+body.space-daily #summary,body.space-daily #device{background:var(--mist-tint)}
+body[data-page=moon]{background:#faf8f6;isolation:isolate;overflow:hidden}
+body[data-page=moon] .shell-header{background:transparent!important;box-shadow:none;border:0}
+body[data-page=moon] #main-content{transform:none;filter:none;contain:none;position:static}
+body[data-page=moon] [data-room=moon]{position:static;transform:none;animation:none;padding:0!important;min-height:0}
+.moon-sky{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;background:#faf6f3}
+.moon-sky:before,.moon-sky:after{content:'';position:absolute;inset:0;background:center/cover no-repeat url(/placeholder.svg)}
+.moon-sky:before{inset:-24px;filter:blur(18px);opacity:.72}
+.moon-sky:after{width:min(115vw,102dvh);aspect-ratio:1199/1312;margin:auto;height:auto;mask-image:linear-gradient(transparent,#000 13% 87%,transparent)}
+@media(min-aspect-ratio: 5/6){.moon-sky:after{mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent)}}
+.moon-copy,.moon-bottom,#moon-light{position:fixed;z-index:2}
+.moon-copy{top:calc(max(94px,14dvh) + env(safe-area-inset-top));left:7vw;text-align:left;text-shadow:0 1px 6px white,0 0 15px white}
+.moon-copy h1{margin:0;font-size:26px!important;letter-spacing:.12em!important}
+.moon-copy p{font-size:14px;margin:7px 0}
+#moon-light{top:calc(60px + env(safe-area-inset-top));right:5vw;z-index:4;border-radius:22px;text-align:right}
+#moon-light summary{cursor:pointer;list-style:none;padding:10px 15px;font-size:13px}
+#moon-light label{display:grid;grid-template-columns:1fr auto;gap:10px;text-align:left;padding:10px 18px 16px;font-size:14px}
+#moon-light input{grid-column:1/-1;width:min(230px,64vw)}
+body [data-room=moon] #cat{position:fixed;left:50%;top:50%;translate:-50% -50%;width:min(94vw,79dvh);height:min(52vw,44dvh);background:transparent!important;border:0!important;box-shadow:none!important;animation:none!important;transform:none!important;z-index:1;border-radius:40%;padding:0;overflow:visible;touch-action:manipulation}
+.moon-bottom{bottom:calc(env(safe-area-inset-bottom) + max(100px,14dvh));left:50%;translate:-50%;width:min(92vw,410px)}
+body .moon-bottom .cat-actions{margin:10px 0 0;gap:8px}
+body .moon-bottom .cat-actions button,#moon-light,#pet-message:not(:empty){color:var(--mist-ink);background:rgb(255 255 255 / .52)!important;border:1px solid #ffffffa8;backdrop-filter:blur(var(--look-frost,5px));box-shadow:0 3px 14px #53463b0c}
+body .moon-bottom .cat-actions button{border-radius:28px!important;font-size:14px}
+body .moon-bottom .cat-actions button:disabled{opacity:.78;font-size:12px}
+body #pet-message{position:static;display:inline-block;transform:none;max-width:100%;border-radius:24px;font-size:14px;line-height:1.5;padding:7px 14px}
+#pet-message:empty{display:none}
+#cat i{position:absolute;pointer-events:none}
+#cat .pink{top:36%;left:27%;color:#ea8fa4;font:23px Georgia;text-shadow:0 0 6px white;animation:purr .78s ease-out both}
+#cat .pink:nth-child(2){left:35%;animation-delay:90ms;font-size:17px}
+#cat .pink:nth-child(3){left:20%;animation-delay:145ms;font-size:15px}
+#cat .halo{inset:-12%;background:radial-gradient(ellipse,#fff7ce66,transparent 70%);animation:stay-light 1.8s ease both}
+@keyframes purr{from{opacity:0}25%{opacity:1}to{transform:translateY(-65px);opacity:0}}
+@keyframes stay-light{0%,100%{opacity:0}45%{opacity:1}}
+@media(max-height:650px){.moon-copy{top:95px}.moon-bottom{bottom:calc(85px + env(safe-area-inset-bottom))}}
+@media(max-height:480px) and (orientation:landscape){.moon-copy{left:3vw;top:32%;width:24vw}.moon-bottom{right:3vw;left:auto;translate:none;width:24vw;bottom:27%}body .moon-bottom .cat-actions{grid-template-columns:1fr}.moon-bottom button:disabled{display:none}}

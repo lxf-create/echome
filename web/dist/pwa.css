@@ -1,0 +1,10 @@
+.echome-offline { min-height:100dvh; margin:0; display:grid; place-items:center; font:1rem system-ui,sans-serif; text-align:center; color:#304b61; background:#fbf7ef; }
+.echome-offline main { padding:24px; }
+.echome-offline a { color:#345a78; }
+.echome-install { padding:14px 0; }
+#echome-install-help { max-width:40ch; }
+.echome-update { margin-top:.8rem; color:#47647b; }
+@media(display-mode:standalone) {
+  .shell-header { padding-top:env(safe-area-inset-top); }
+  .bottom-nav { padding-inline:max(12px,env(safe-area-inset-left),env(safe-area-inset-right)); }
+}

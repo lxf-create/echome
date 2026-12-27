@@ -1,1 +1,0 @@
-export const MEMORY_LOOKUP_TIMEOUT_MS = 15000;

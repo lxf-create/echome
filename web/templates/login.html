@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#edf5fb"><title>Echome · 欢迎回家</title>
+<link rel="stylesheet" href="/door.css">
+<main>
+
+<h1>Echome</h1><h2>欢迎回家</h2>
+<p>欢迎回来。</p>
+<form method="post" action="/login">
+      <label for="key">小家钥匙</label>
+      <input id="key" name="password" type="password" autocomplete="current-password" maxlength="256" required placeholder="小家钥匙">
+      <label class="remember"><input type="checkbox" name="remember" value="yes">在这台设备记住我 30 天</label>
+      {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+      <button type="submit">回家 ♡</button>
+    </form>
+<footer>记录日常，留住片刻。</footer></main></html>

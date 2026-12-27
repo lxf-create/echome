@@ -1,0 +1,12 @@
+.inbox-bell { float:right; margin:.4rem 0 0 .5rem; min-width:44px; min-height:44px; padding:6px 10px; border-radius:18px; background:#e5eff7; color:#395b73; }
+#inbox-count { background:#f5dce5; border-radius:12px; padding:2px 6px; }
+#inbox-dialog { width:min(92vw,590px); max-height:80dvh; overflow:auto; border:1px solid #dfebf4; border-radius:22px; background:#fffdf6; color:#304a60; }
+#inbox-dialog::backdrop { background:#19354655; }
+.inbox-controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+#inbox-items { list-style:none; padding:0; }
+#inbox-items li { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0; padding:10px; border-radius:14px; background:#f7f5ef; }
+#inbox-items li[data-unread="true"] { background:#e8f3fa; }
+#inbox-items small { flex:1 0 100%; }
+#notice-settings { padding:12px 0; }
+#push-prefs fieldset { margin:10px 0; border:1px solid #dbe7ee; border-radius:12px; }
+#push-prefs label { display:inline-block; margin:4px 8px 4px 0; }

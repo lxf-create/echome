@@ -1,0 +1,17 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:#30485b;background:radial-gradient(ellipse at 15% 8%,#e1eff9,transparent 63%),radial-gradient(ellipse at 90% 94%,#f8eee8,transparent 57%),#fcfdfe;font:16px/1.6 system-ui,"PingFang SC",sans-serif}
+main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:max(20px,env(safe-area-inset-top)) 24px max(22px,env(safe-area-inset-bottom))}
+svg{width:min(62vw,29vh,268px);color:#7394ac;display:block;margin:auto}
+h1{font:400 clamp(38px,6vh,54px)/1.14 Georgia,serif;letter-spacing:.035em;margin:0}
+h2{font-size:19px;font-weight:500;letter-spacing:.16em;margin:12px 0 4px}
+p,footer,.remember{color:#516d80;font-size:14px;margin:0}
+form{width:min(100%,340px);text-align:left;margin:clamp(18px,4vh,36px) auto;display:grid;gap:12px}
+label{font-size:14px}.remember{display:flex;align-items:center;gap:7px;min-height:36px}
+input[type=checkbox]{accent-color:#527995;width:17px;height:17px}
+#key,button{font:inherit;width:100%;min-height:50px;border:1px solid #fff;border-radius:19px;padding:10px 17px;background:#ffffff99;box-shadow:inset 0 0 0 1px #7292ab33,0 5px 18px #55738f0a;backdrop-filter:blur(6px);color:inherit}
+button{color:#23485f;background:#cce4f1bb;cursor:pointer;transition:transform .16s;touch-action:manipulation;letter-spacing:.15em}
+button:active{transform:scale(.97);transition-duration:35ms}
+:focus-visible{outline:2px solid #517896;outline-offset:3px}
+.error{color:#923d4c}footer{font-size:13px;letter-spacing:.06em}
+@media(max-height:520px){svg{width:100px}main{justify-content:start}form{gap:6px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}button{transition:none}}

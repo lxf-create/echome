@@ -1,0 +1,27 @@
+.chat-top #scenes-open{display:block;margin:0;padding:0 4px 0 0;border:0;min-height:18px;background:none;color:var(--mist-accent);font:12px var(--mist-face);white-space:nowrap}
+body #scenes{box-sizing:border-box;max-width:none;width:min(94vw,450px);max-height:calc(var(--chat-vh,100dvh) - 26px - env(safe-area-inset-bottom));padding:14px 16px 18px;overflow:auto;overscroll-behavior:contain;background:var(--mist-field);border-radius:23px}
+#scenes header{display:flex;align-items:center;justify-content:space-between}
+#scenes h2{font:500 19px var(--mist-face);margin:0}
+#scenes p,#scenes small{display:block;color:var(--mist-muted);font:12px/1.55 var(--mist-face);margin:3px 0 10px}
+#scenes #lab-grid{display:grid;gap:5px}
+#scenes #lab-grid button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;font-size:15px;padding:8px 12px;background:white;color:var(--mist-ink)}
+#scenes #lab-grid button[aria-pressed=true]{background:var(--mist-tint)}
+#scenes #lab-grid button:after{content:'›';grid-area:1/2/3/3;color:var(--mist-accent)}
+#scenes small{margin:1px 0 0}
+#scenes #lab-status{margin:12px 0 5px}
+#scenes #lab-tools{display:flex;flex-wrap:wrap;gap:6px}
+#scenes button{padding:7px 11px;font-size:13px;min-height:36px}
+#scenes [hidden]{display:none!important}
+#scenes details{margin-top:10px;font-size:14px;overflow-wrap:anywhere}
+#lab-context{padding-left:22px;white-space:pre-wrap}
+.lab-rich{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.lab-rich :is(p,h2,h3,pre,table){margin:.7em 0}
+.lab-rich h2,.lab-rich h3{font:600 1.08em/1.5 var(--mist-face)}
+.lab-rich h3{font-size:1em}
+.lab-rich table{display:block;overflow:auto;border-collapse:collapse}
+.lab-rich :is(td,th){border-bottom:1px solid var(--mist-line);padding:4px 10px;font-size:.9em}
+.lab-rich pre{white-space:pre;overflow:auto}
+.lab-rich pre code{background:none}
+.lab-rich math[display=block]{display:block math;overflow-x:auto;padding:10px 0}
+.lab-rich>:first-child{margin-top:0}.lab-rich>:last-child{margin-bottom:0}
+@media(max-height:660px){#scenes #lab-grid button{padding:6px 10px}#scenes #lab-grid{gap:3px}}

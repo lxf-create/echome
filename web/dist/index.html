@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Breeze 的小家</title>
+<meta name="theme-color" content="#dcecf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Echome">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/placeholder.svg">
+<link rel="apple-touch-icon" href="/placeholder.svg">
+<link rel="stylesheet" href="/pwa.css">
+<script src="/prefs.js" data-boot="__PREFS_BOOT__"></script><script src="/pwa.js" defer></script>
+<link rel="stylesheet" href="/life.css">
+<script src="/life.js?v=86" defer></script>
+<link rel="stylesheet" href="/notices.css">
+<script src="/notices.js" defer></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="living-room.css">
+<link rel="stylesheet" href="reading.css">
+<script src="reading.js" defer></script>
+<script src="shell.js" defer></script>
+<script src="home.js?v=86" defer></script>
+<script src="affection.js" defer></script>
+<link rel="stylesheet" href="chat.css">
+<script defer src="mist.js"></script>
+<link rel="stylesheet" href="scenes.css">
+<link rel="stylesheet" href="rooms.css"><link rel="stylesheet" href="/ours.css"><script defer src="/ours.js"></script><script defer src="rooms.js"></script>
+
+
+<script src="chat.js?v=8722" type="module"></script>
+<link rel="stylesheet" href="breeze.css">
+<script defer src="breeze.js"></script>
+<link rel="preload" href="/placeholder.svg" as="image" fetchpriority="high">
+<link rel="stylesheet" href="nest.css">
+<link rel="stylesheet" href="air.css">
+<link rel="stylesheet" href="mist.css"><link rel="stylesheet" href="/finish.css">
+
+<script defer src="nest.js"></script>
+<link rel="stylesheet" href="/cards.css"><script defer src="/cards.js"></script><link rel="stylesheet" href="/tray.css">
+<link rel="stylesheet" href="/memo.css?v=853"><script defer src="/memo.js?v=87"></script><link rel="stylesheet" href="/living.css?v=8721"><script defer src="/living.js"></script></head>
+<body>
+
+<a class="skip" href="#main-content">跳到内容</a>
+<header class="shell-header wrap">
+  <button id="open-menu" aria-label="所有房间" type="button" aria-controls="drawer" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+  <a class="brand" href="#home">Echome</a>
+  <button type="button" id="inbox-open" class="inbox-bell" aria-label="消息中心"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5zm5 3h4"/></svg><span id="inbox-count" hidden></span></button>
+</header>
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+  <div class="heading"><h2 id="drawer-title">小家的房间</h2><button id="close-menu" type="button" aria-label="关闭菜单">×</button></div>
+  <nav id="drawer-links" aria-label="侧边导航"></nav>
+</dialog>
+<a id="up-room" hidden></a><main id="main-content" class="wrap" tabindex="-1">
+<div data-room="home" class="nest">
+  <div class="scene" aria-hidden="true"></div>
+  <div class="home-front">
+  <div class="hello"><time id="house-date"></time><h1 id="room-greeting"></h1><p id="welcome">欢迎回家。</p></div>
+  <div class="pair"><div class="together-portraits">
+        <div><span class="living-avatar" data-living-avatar="peer" aria-hidden="true">伴</span><span>助手</span></div>
+        <span class="together-heart" aria-hidden="true">♥</span>
+        <div><span class="living-avatar" data-living-avatar="self" aria-hidden="true">我</span><span>用户</span></div>
+      </div>
+      <a href="#dates" id="together-days">选择相伴的日子</a></div>
+  <a class="today-note" href="#fridge" id="daily-link"><span>今日小纸条</span><strong id="daily-copy">打开冰箱上的留言</strong><i>›</i></a>
+  <div class="quick"><button id="kiss"><span>♡</span> 亲亲助手</button><button id="hug"><span>∞</span> 抱抱朋友</button></div>
+  <p id="reply" aria-live="polite">记录日常，留住片刻。</p>
+  </div>
+  <button id="window-cat" type="button" aria-label="拍拍小猫"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="4" cy="10" rx="2" ry="3"/><ellipse cx="9" cy="6" rx="2" ry="3"/><ellipse cx="15" cy="6" rx="2" ry="3"/><ellipse cx="20" cy="10" rx="2" ry="3"/><path d="M5 18Q12 3 19 18Q20 23 12 20Q4 23 5 18"/></svg></button>
+  <span id="window-cat-reply" role="status"></span>
+</div>
+<section data-room="life" class="hub" hidden><h1>生活</h1><p>把寻常的一天，好好收藏。</p>
+<div class="life-body">
+ <section class="book-lead">
+   <a href="#reading" class="book-label">共读书房<span>书架　›</span></a>
+   <a href="#reading" id="open-recent">
+    <svg viewBox="0 0 110 128" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+    <g transform="rotate(-9 55 64)"><rect x="17" y="13" width="78" height="105" rx="6" fill="white"/><path d="M24 112h70M24 115h69" opacity=".35"/>
+    <rect x="15" y="8" width="79" height="102" rx="5" fill="var(--tint)"/><path d="M24 8v102M68 8v25l7-7 7 7V8" fill="#fff"/>
+    <path d="M43 85q15-12 26-40M55 71Q32 65 43 50q15 7 12 21ZM59 65q12-17 23-11-6 14-23 11ZM48 81Q64 69 74 77 66 85 48 81Z"/></g></svg>
+    <span><strong id="book-title">与你共读，字字有回响。</strong><small id="book-place">打开书架　›</small><progress id="book-meter" hidden max="1" aria-label="阅读位置"></progress></span>
+   </a>
+ </section>
+ <div id="life-links"></div></div></section>
+<section data-room="us" class="hub" hidden><h1>我们<button id="cards-open" type="button">双方名片</button></h1>
+ <div class="us-body">
+ <a class="us-pair" href="#dates"><span class="pair"><span class="living-avatar" data-living-avatar="peer" aria-label="助手">伴</span><span class="thread">♡</span><span class="living-avatar" data-living-avatar="self" aria-label="用户">我</span></span>
+ <strong id="us-days">选择相伴的日子　›</strong><small>记录日常，留住片刻。</small></a>
+ <a class="moon-link" href="#moon"><span>小猫的角落<small>去窗边看看小猫　›</small></span>
+ <svg viewBox="0 0 142 76" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M12 65h117M35 61Q16 54 28 33T68 19Q88 20 97 34M62 47Q31 46 34 59Q37 69 79 61M57 44Q40 40 45 31M66 44L64 25L78 33Q88 30 96 33L111 24L109 42Q119 64 90 64Q60 63 66 44Z"/>
+ <path d="M73 48q4 4 8 0m13 0q4 4 8 0m-17 5h4l-2 2zM72 54l-14-2m14 5-13 3m44-6 14-2m-14 5 13 3M118 17h7l-7 7h7m3-16h5l-5 5h5" /></svg></a>
+ <div id="us-links"></div></div></section>
+<section data-room="dates" class="room-page" hidden><section id="dates" class="section">
+    <div class="heading"><h2>我们的日子</h2><button class="link" id="edit-date">管理纪念日</button></div>
+    <strong id="date-total"></strong><p id="next-anniversary" hidden></p>
+    <button type="button" class="link" id="echome-anniversary" hidden>添加 新纪念日</button>
+    <div id="date-list" class="dates"></div>
+  </section><label>首页相伴日期<select id="date-choice"></select></label></section>
+<section data-room="fridge" class="room-page" hidden><section class="fridge-note" aria-labelledby="note-title">
+      <div class="heading"><h2 id="note-title">冰箱上的小纸条</h2><button type="button" class="link" id="edit-note" disabled>编辑</button></div>
+      <p id="note-text">今天也要开开心心的。</p>
+      <p id="note-signature">——助手</p>
+      <form id="note-form" hidden>
+        <label for="note-input">留言</label>
+        <textarea id="note-input" rows="4" maxlength="240" required></textarea>
+        <label for="note-author">署名</label>
+        <select id="note-author"><option>助手</option><option>用户</option></select>
+        <div class="actions"><button type="submit">保存</button><button type="button" id="cancel-note" class="quiet">取消</button></div>
+      </form>
+      <p id="note-status" role="status"></p><details id="fridge-past"><summary>过去的留言</summary><div></div></details>
+    </section></section>
+<section data-room="close" class="room-page" hidden><h1>亲密互动</h1><div class="embrace-mark" aria-hidden="true">♡</div><section class="affection" aria-labelledby="affection-title">
+        <div class="affection-heading">
+          <h2 id="affection-title">今日甜蜜记录</h2>
+          <span>今日共 <strong id="affection-total">—</strong> 次互动</span>
+        </div>
+        <dl class="affection-counts">
+          <div><dt>亲亲</dt><dd id="affection-kisses">—</dd></div>
+          <div><dt>抱抱</dt><dd id="affection-hugs">—</dd></div>
+        </dl>
+        <p id="affection-status" role="status"></p>
+      </section><div class="quick"><button data-act="kiss">亲亲助手</button><button data-act="hug">抱抱朋友</button></div><p id="close-reply" role="status"></p><small>爱心只在此处绽放。次数记在本机服务中，不会向另一台设备发消息。</small></section>
+<section data-room="album" class="room-page" hidden><h1>相册</h1><p>收藏日常里，舍不得略过的一瞬。</p>
+<div class="album-tabs"><button id="local-tab" aria-pressed="true">私人照片</button><button id="chat-tab" aria-pressed="false">聊天图片</button><button id="add-photo">＋ 导入</button></div>
+<section id="local-photos"><input type="file" id="photo-files" multiple accept="image/jpeg,image/png,image/webp" hidden>
+<small id="cloud-photo-tip" hidden>照片已私密保存在小家，支持跨设备查看。</small><small id="device-photo-tip" hidden>标有「仅本机」的旧照片只存于此浏览器，请勿清除网站数据。</small><p id="photo-info" role="status"></p><div id="photo-grid"></div>
+<dialog id="viewer"><header><button id="exit-photo">关闭</button><small></small><button id="remove-photo">删除</button></header><img alt="原图预览"><footer><button id="older-photo">上一张</button><button id="next-photo">下一张</button></footer></dialog></section>
+<section id="chat-photos" hidden><p>选择会话，回看聊天里的图片。</p><select aria-label="选择会话" id="album-pick"></select><p id="album-info" role="status"></p><div id="photos"></div><button id="album-more" hidden>更早的图片</button></section></section>
+<dialog id="lightbox"><button aria-label="关闭大图">×</button><img alt="聊天图片"></dialog>
+
+<section data-room="reading" class="room-page" hidden>
+  <h1>共读书房</h1><p>与你共读，字字有回响。</p>
+  <p id="reading-status" role="status"></p>
+  <section id="reading-shelf">
+    <form id="reading-upload"><label class="reading-add" for="reading-file" title="添加 TXT 小说">＋</label><input id="reading-file" name="book" type="file" accept=".txt,text/plain" required><button>上传</button></form>
+    <div id="reading-recent"></div>
+    <div id="reading-books"></div>
+    <dialog id="reading-details"><button type="button" aria-label="关闭详情">×</button><div></div></dialog>
+  </section>
+  <section id="reading-reader" hidden>
+    <header class="reader-top"><button id="reading-back" type="button">‹ 书架</button><h2 id="reading-title"></h2><button id="reading-mark">书签＋</button></header>
+    <dialog id="reading-panel">
+      <button id="reading-panel-close" type="button" aria-label="关闭面板">×</button>
+      <div data-reading-panel="contents"><h3>目录</h3><div id="reading-chapters"></div></div>
+      <div data-reading-panel="layout"><h3>排版与主题</h3>
+        <label>背景 <select id="reading-theme"><option value="warm">暖白</option><option value="blue">奶蓝</option><option value="night">夜间</option></select></label>
+        <label>字号 <input id="reading-font" type="range" min="14" max="30"></label>
+        <label>行距 <input id="reading-spacing" type="range" min="14" max="24"></label>
+      </div>
+      <div data-reading-panel="together"><h3>和助手共读</h3><div id="reading-log"></div></div><div data-reading-panel="marks"><h3>书签与批注</h3><button id="reading-all">本书共读记录</button><ul id="reading-marks"></ul><div id="reading-annotation-view" hidden></div></div>
+    </dialog>
+    <article id="reading-page" tabindex="0" aria-label="小说正文"></article>
+    <div id="reading-selection" hidden><button id="reading-highlight">划线</button><button id="reading-comment">批注</button><button id="reading-favorite">收藏</button><button id="reading-discuss">和助手聊聊</button><button id="reading-invite">邀请读这段</button><button id="reading-keep">放进小盒子</button></div>
+    <div class="reader-page-nav"><button id="reading-prev" aria-label="上一页">‹</button><output id="reading-progress"></output><button id="reading-next" aria-label="下一页">›</button></div>
+    <footer class="reader-tools"><button data-reader-open="contents">目录</button><button data-reader-open="layout">排版</button><button data-reader-open="layout">主题</button><button data-reader-open="marks">批注</button><button id="reading-open-discussion">共读</button></footer>
+  </section>
+  <aside id="reading-discussion" aria-label="共读讨论" hidden>
+    <div class="reading-controls"><strong>和助手共读</strong><button type="button" id="reading-resize-discussion" aria-label="调整面板高度">展开</button><button type="button" id="reading-close-discussion">收起</button></div>
+    <p>只讨论这一段 · 不提供后文</p>
+    <blockquote id="reading-excerpt"></blockquote>
+    <div id="reading-history" role="log"></div>
+    <form id="reading-discussion-form">
+      <label>模型 <select id="reading-model" required></select></label>
+      <label>想聊什么 <textarea id="reading-question" required maxlength="1200" rows="2"></textarea></label>
+      <button>发送</button>
+    </form>
+    <p id="reading-discussion-status" role="status"></p>
+  </aside>
+</section>
+<section data-layout="conversation" data-room="chat" class="chat-room" aria-label="聊天室" hidden>
+  <div class="air-wall" aria-hidden="true"></div>
+  <header class="chat-top">
+    <a class="chat-back" href="#home" aria-label="返回小家">←</a>
+    <span class="chat-avatar" id="chat-peer-avatar"></span>
+    <div><h1 id="chat-peer"></h1></div>
+    <details class="chat-model">
+      <summary aria-label="当前模型"><span id="chat-current-model">正在检查模型</span></summary>
+      <div class="chat-model-panel">
+        <div id="chat-model-options" aria-label="可用模型"></div>
+        <p id="chat-model-note" role="status"></p>
+      </div>
+    </details>
+    <details class="chat-settings">
+      <summary aria-label="更多设置">⋯</summary>
+      <div class="chat-menu" id="more-chat">
+        <div id="chat-hub">
+          <div class="mist-group">
+            <button id="chat-new" data-line="plus">新建会话</button>
+            <button data-pane="history" data-line="clock">历史会话</button>
+            <button data-pane="search" data-line="search">搜索消息</button>
+            <button data-pane="branch" data-line="branch">版本分支</button>
+          </div>
+          <div class="mist-group">
+            <button id="air-open" data-line="tune">聊天外观与模式</button>
+            <button type="button" id="profile-cards" data-line="profile">双方名片</button>
+          </div>
+          <div class="mist-group">
+            <button id="chat-reconnect" data-line="refresh">重新连接</button>
+            <p id="chat-provider-status" role="status">正在检查模型连接…</p>
+          </div>
+        </div>
+        <div id="chat-sub" hidden>
+          <button id="sub-back" data-line="back" aria-label="返回聊天菜单"><span></span></button>
+          <section data-sub="history" hidden><select hidden id="chat-conversations" aria-label="选择会话"></select><div class="mist-items"></div></section>
+          <section data-sub="branch" hidden><select hidden id="chat-branches" aria-label="选择分支"></select><div class="mist-items"></div></section>
+          <section data-sub="search" hidden>
+            <form id="chat-search"><input type="search" name="query" placeholder="搜索聊天记录" aria-label="搜索聊天记录" maxlength="200" required><button data-line="search" aria-label="搜索"></button></form>
+            <div id="chat-search-results" aria-live="polite"></div>
+          </section>
+          <section hidden><input id="chat-avatar-file" type="file" accept="image/*" hidden></section>
+        </div>
+      </div>
+    </details>
+  </header>
+  <div class="chat-history" id="chat-history" tabindex="0" aria-label="聊天记录">
+    <button id="chat-older" class="chat-older" type="button" hidden>加载更早消息</button>
+    <ol id="chat-messages" aria-live="polite"></ol>
+  </div>
+  <button id="chat-latest" class="chat-latest" type="button" aria-label="回到最新" hidden>↓</button>
+  <form class="chat-compose" id="chat-compose">
+
+    <div id="chat-edit" class="chat-quote chat-edit" hidden><span>正在编辑 · 保存后会保留原版本</span><button type="button" aria-label="取消编辑">×</button></div>
+    <div id="chat-quote" class="chat-quote" hidden><span></span><button type="button" aria-label="取消引用">×</button></div>
+    <div class="chat-input-row">
+      <textarea id="chat-input" maxlength="12000" rows="1" aria-label="消息" placeholder="写一句想说的话…"></textarea>
+      <div class="chat-compose-tools">
+      <button type="button" id="st-open" aria-label="私人表情库" title="表情"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 10v1m6-1v1m-7 3q4 5 8 0"/></svg></button>
+<button id="chat-stop" type="button" hidden>停止</button>
+      <button id="chat-send" type="submit" disabled>发送</button>
+      </div>
+    </div>
+    <div class="chat-toast" hidden><p id="chat-status" role="status"></p><button type="button" aria-label="关闭提示">×</button></div>
+  </form>
+  
+  <dialog id="air" aria-labelledby="air-title">
+    <header><button id="air-back" aria-label="返回聊天菜单" data-line="back"></button><h2 id="air-title">聊天外观与模式</h2><button id="air-close" type="button">完成</button></header>
+    <div class="air-swatch" aria-hidden="true"><span class="chat-peer">助手</span><span class="chat-self">用户</span></div><div class="mist-palette" id="air-palette" hidden></div><div id="air-controls">
+      <label>展示方式<select id="air-mode"><option value="full">完整回复</option><option value="natural">自然聊天</option></select></label>
+      <small>自然聊天按短段落分条，复杂排版保持完整。</small>
+      <div id="air-options"></div>
+      <h3>聊天背景</h3>
+      <select id="air-bg" aria-label="聊天背景"><option value="none">无图片</option><option value="companion">微风</option><option value="whisper">共享•轻语</option><option value="custom" disabled>自定义图片</option></select>
+      <button type="button" id="air-upload">选取照片</button><input hidden id="air-file" type="file" accept="image/jpeg,image/png,image/webp">
+      <div id="air-crop"></div><button id="air-reset" type="button">恢复默认</button>
+      <small id="air-status" role="status">仅在此浏览器保存</small>
+    </div>
+  </dialog>
+  <dialog id="chat-avatar-crop" class="chat-avatar-crop" aria-labelledby="chat-crop-title">
+    <h2 id="chat-crop-title">裁剪头像</h2>
+    <canvas width="128" height="128" aria-label="头像裁剪预览"></canvas>
+    <label>缩放 <input data-crop="zoom" type="range" min="1" max="3" step=".05" value="1"></label>
+    <label>左右 <input data-crop="x" type="range" min="0" max="1" step=".01" value=".5"></label>
+    <label>上下 <input data-crop="y" type="range" min="0" max="1" step=".01" value=".5"></label>
+    <div class="chat-crop-actions">
+      <button type="button" data-crop-cancel>取消</button>
+      <button type="button" data-crop-save>保存头像</button>
+    </div>
+    <p role="status"></p>
+  </dialog>
+</section>
+<section data-room="notes" class="room-page life-room" hidden><h1>小纸条</h1><p>给你，也给我们。</p><div data-life="notes"></div></section>
+<section data-room="journal" class="room-page life-room" hidden><h1>助手的日记</h1><p>把日子一页页收好。</p><div data-life="journal"></div></section>
+<section data-room="moon" class="room-page" hidden><div class="moon-sky" aria-hidden="true"></div>
+<div class="moon-copy"><h1>小猫的角落</h1><p>窗边暖暖的，小猫在这里打盹。</p></div>
+<details id="moon-light"><summary>背景 ☼</summary><label>背景不透明度 <output id="moon-value"></output><input id="moon-alpha" type="range" min="0" max="100" value="96"></label></details>
+<button id="cat" aria-label="摸摸窗边的小猫"><span id="cat-state" hidden></span></button>
+<div class="moon-bottom"><span id="pet-message" role="status"></span><div class="cat-actions"><button id="pet-soft">摸摸小猫</button><button id="pet-stay">陪她坐坐</button><button disabled>喂食 · 待开放</button></div></div>
+</section>
+<section data-room="settings" class="room-page" hidden>
+  <section class="echome-install" aria-labelledby="echome-install-title">
+    <h2 id="echome-install-title">安装 Echome</h2>
+    <button type="button" id="echome-install-button" hidden>安装到此设备</button>
+    <p id="echome-install-help" role="status"></p>
+  </section>
+  <h1>小家设置</h1>
+<section class="theme-tools" aria-labelledby="look-title">
+  <div class="look-head"><h2 id="look-title">外观与氛围</h2><button id="restore-look" type="button">恢复默认</button></div>
+  <div class="wall-editor">
+    <div class="look-sample" aria-hidden="true"><span>窗边的微风　♡</span></div>
+    <div class="wall-choices">
+      <label for="wall-choice">首页背景</label>
+      <select id="wall-choice"></select>
+      <button type="button" id="wall-upload">＋ 选择图片</button>
+      <input type="file" accept="image/jpeg,image/png,image/webp" id="wall-file" hidden>
+      <small>自定义图片仅保存在此浏览器</small>
+      <button type="button" id="wall-default">还原背景</button>
+    </div>
+  </div>
+  <small id="wall-status" role="status"></small>
+  <div id="wall-sliders"></div>
+  <div id="tones" role="group" aria-label="主题色"></div>
+  <label>设置同步<select id="sync-mode"><option value="home">跟随小家设置</option><option value="local">使用本机设置</option></select></label><small role="status" id="sync-status"></small><div id="materials"></div>
+  <small role="status" id="look-status"></small>
+<label>轻柔动效 <span class="b-switch"><input type="checkbox" id="soft-motion" role="switch"><span></span></span></label></section>
+  <details id="notice-settings">
+    <summary>消息与通知</summary>
+    <p id="push-status" role="status"></p>
+    <div class="actions"><button type="button" id="push-enable">启用此设备通知</button><button type="button" id="push-remove" hidden>取消订阅</button><button type="button" id="push-test" hidden>发送测试通知</button></div>
+    <form id="push-prefs" hidden>
+      <fieldset><legend>通知类型</legend>
+        <label><input type="checkbox" name="type" value="notes">小纸条</label>
+        <label><input type="checkbox" name="type" value="journal">日记</label>
+        <label><input type="checkbox" name="type" value="chat">聊天室主动消息</label>
+      </fieldset>
+      <label><input type="checkbox" name="preview">允许在锁屏显示私人正文预览</label>
+      <fieldset><legend>免打扰（北京时间，留空为关闭）</legend>
+        <label>从 <input type="time" name="start"></label><label>到 <input type="time" name="end"></label>
+      </fieldset>
+      <button>保存通知偏好</button>
+    </form>
+  </details>
+  <div class="settings-actions">
+    <p id="connection-summary" hidden></p>
+<div class="connection-grid" role="status" aria-live="polite">
+  <article class="connection-card" id="model-connection"><span class="connection-icon" aria-hidden="true">◇</span>
+    <div><h3>模型连接</h3><p class="connection-state">正在检查…</p><p class="connection-detail"></p></div></article>
+  <article class="connection-card" id="memory-connection"><span class="connection-icon" aria-hidden="true">◇</span>
+    <div><h3>长期记忆</h3><p class="connection-state">正在检查…</p><p class="connection-detail"></p></div></article>
+</div><div id="memo-management" class="actions" hidden>
+<button type="button" id="memo-connect">连接记忆库</button>
+<button type="button" id="memo-reauthorize">重新授权</button>
+<button type="button" id="memo-disconnect" class="quiet">断开连接</button>
+</div><p id="memo-feedback" role="status"></p>
+<dialog id="memo-consent"><div class="heading"><h2>模拟记忆授权</h2></div>
+<p>授权小家读取本地合成记忆。</p><div class="actions">
+<button type="button" id="memo-approve">允许读取</button>
+<button type="button" id="memo-deny" class="quiet">拒绝</button>
+</div></dialog><button id="edit-welcome">编辑欢迎语</button><button id="import" hidden>导入一期本地记录</button>
+    <button id="import-file" class="quiet">导入一期备份</button>
+    <button id="logout" class="quiet">退出登录</button>
+  </div>
+  <input id="legacy-file" type="file" accept=".json,application/json" hidden>
+  <details id="journal" class="section journal">
+    <summary>小家成长记录</summary>
+    <div class="heading"><h2>装修日记</h2><button class="link" id="add-entry">＋ 新增记录</button></div>
+    <ol id="entries"></ol>
+  </details>
+</section>
+<p id="status" role="status"></p>
+</main>
+<nav id="mobile-links" class="bottom-nav" aria-label="底部快捷导航"></nav>
+<dialog id="inbox-dialog" aria-labelledby="inbox-title">
+  <div class="heading"><h2 id="inbox-title">消息中心</h2><button type="button" id="inbox-close" aria-label="关闭">×</button></div>
+  <div class="inbox-controls">
+    <label>类型 <select id="inbox-kind"><option value="">全部</option><option value="notes">小纸条</option><option value="journal">日记</option><option value="chat">聊天室</option></select></label>
+    <label>状态 <select id="inbox-state"><option value="">全部</option><option value="unread">未读</option></select></label>
+    <button type="button" id="inbox-read-all">全部已读</button>
+  </div>
+  <p id="inbox-status" role="status"></p><ul id="inbox-items"></ul>
+</dialog>
+<dialog id="editor" aria-labelledby="editor-title"><div class="heading"><h2 id="editor-title"></h2><button type="button" id="close" class="link" aria-label="关闭">×</button></div><form id="editor-form"><label id="picker-label">选择记录<select id="picker"></select></label><label><span id="field-label">名称</span><input id="field" maxlength="150"></label><label id="day-label">日期<input id="day" type="date"></label><div class="actions"><button type="submit">保存</button><button type="button" class="quiet" id="delete">删除</button></div><p id="editor-status" role="status"></p></form></dialog>
+<dialog id="pair-cards" aria-labelledby="card-title">
+<header><h2 id="card-title">双方名片</h2><button id="cards-close" aria-label="关闭">×</button></header>
+<div class="profiles">
+<section><span id="face-self"></span><strong id="nick-self"></strong><small>助手给我的备注</small><b id="mine"></b><button id="my-pick">换我的头像</button></section>
+<section><span id="face-peer"></span><strong id="nick-peer"></strong><label for="his-note">我给助手的备注</label><input id="his-note" maxlength="48" placeholder="写个称呼"><button id="his-save">保存备注</button></section>
+</div>
+<small>头像、基础昵称和双方备注由小家私密保存，跨设备同步。聊天优先显示对方给你的备注。</small><p role="status" id="card-status"></p>
+<details><summary>我的头像</summary><button type="button" id="card-reset">恢复默认头像</button></details>
+<details><summary>给助手的头像素材</summary>
+<p>只把你愿意让助手选择的图片放在这里。移出素材库不会撤下已使用的头像。</p>
+<div id="card-pool"></div>
+<label>素材名称<input id="asset-label" maxlength="24" placeholder="例如，窗边的微风"></label>
+<button id="asset-pick">选择并裁剪图片</button></details>
+<label class="notice-toggle"><input id="card-notify" type="checkbox">在聊天中提示名片变化</label>
+<details><summary>最近的变化</summary><div id="card-history"></div></details>
+</dialog>
+<aside id="card-toast" role="status" hidden></aside>
+<dialog id="st-library" aria-label="私人表情库">
+<header><strong>我们的表情</strong><button type="button" id="st-upload">＋ 导入</button><button id="st-manage">管理</button><button id="st-close" aria-label="关闭">×</button></header>
+<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden id="st-files">
+<div class="filters"><input type="search" id="st-q" placeholder="搜名称、心情或标签" aria-label="搜索表情"><select id="st-cat" aria-label="分类"></select></div>
+<div id="st-tabs"><button data-tab="all">全部</button><button data-tab="recent">最近</button><button data-tab="fav">收藏</button></div>
+<p id="st-status" role="status"></p><div id="st-items"></div>
+<form id="st-editor" hidden>
+<img alt="表情预览">
+<label>名称<input name="name" required maxlength="48"></label><label>分类<input name="category" maxlength="32"></label>
+<label>语义标签<input name="tags" maxlength="100" placeholder="开心、庆祝、抱抱"></label>
+<label>图片描述<textarea name="description" maxlength="160" rows="2"></textarea></label>
+<footer><button type="button" id="st-back">返回</button><button type="button" id="st-remove">删除</button><button type="submit">保存</button></footer>
+</form></dialog>
+
+</body>
+</html>

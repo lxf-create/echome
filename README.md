@@ -1,31 +1,25 @@
-# Echome
+# Echome · Breeze 2.0
+**Community Beta**　·　[English](#english)　·　[安装 / Install](INSTALL.md)　·　[更新 / Release notes](RELEASE.md)
 
-**Every echo deserves a home.**
+一个在本机运行的私人空间。聊到喜欢的一句话，可以放进小盒子。读到想讨论的段落，可以在书页旁留下批注。
 
-每一声回响，都值得有一个归处。
+> **默认使用模拟模型。** 本地口令登录与官方账号授权相互独立。官方 SIWC 真实登录和真实推理尚未完成实测，详见[测试边界](RELEASE.md)。
 
-首个计划版本为 `v0.1.0`，GitHub 仓库名为 `echome`。
+| 从这里开始 | 可以试试 |
+| --- | --- |
+| 聊天 | 新建会话、切换分支、回看流式回复 |
+| 共读 | 选择段落、添加批注、模拟双人讨论 |
+| 生活 | 写纸条和日记、浏览相册、从「今天」回看收藏 |
+| 设置 | 配置双方名片、主题、本地记忆和专项记忆 |
 
-独立的 Flask 网页与 Node 聊天服务。新安装从空站点库和空聊天库启动。自测使用本机 Mock，真实 SIWC 需另行配置自己的授权。
+按[安装指南](INSTALL.md)启动，访问 <http://127.0.0.1:18796>。无需模型密钥。只在本机试用，请勿直接向公网开放开发服务器。
 
-## Linux 本地启动
+## English
 
-在候选根目录执行以下命令。需要 Python 3.12、Node 24 和 Bash。
+A local space for conversation, shared reading and everyday notes. Save a favorite line to Keepsakes, annotate a passage, or revisit the day in Today.
 
-```sh
-python3 -m venv .venv
-.venv/bin/pip install -r config/requirements-linux.lock
-bash ops/start-mock.sh
-```
+**The default model is simulated.** Local sign-in uses a password you create. Live SIWC sign-in and inference remain unverified. Shared reading uses simulated decisions even with the optional text adapter.
 
-打开启动命令显示的回环 URL。首次运行会生成临时门钥匙，其文件路径也由启动命令显示。调试实例使用独立临时数据库。生产安装参考 `systemd/`、`caddy/` 和 `config/` 模板，部署者需替换示例域名、路径和服务账号。
+Follow the [installation guide](INSTALL.md#english) and open <http://127.0.0.1:18796>. No model key is required. Keep the development server on loopback. Cross-device access requires a separate protected HTTPS deployment.
 
-## 私人配置
-
-部署目录与数据目录分开。通过服务端 `GUYAN_PERSONA_FILE` 指向站点自有的私有人格文件。私有记忆配置、实际域名、登录数据、SQLite 和凭据保存在运行目录。通用静态目录只包含聊天页面、样式和交互脚本。私人实例使用原有静态树，保留各房间和素材。
-
-## 验收范围
-
-`app/smoke_candidate.py` 在临时目录验证空库、登录、静态文件、Flask 到 Node 和创建会话。浏览器已验证登录、新会话、模拟回复、刷新恢复和中文搜索。Ubuntu 24.04 的独立空目录已通过 Python 锁定依赖安装、`pip check`、Node 锁定依赖安装及固定提交的官方 SDK 构建和导入检查。真实 SIWC 和生产 systemd 部署仍需单独验收。
-
-项目自有代码的建议许可为 MIT。发布暂存区排除官方 DevKit，部署者按自托管说明单独安装。第三方许可范围见 [自托管部署](SELF-HOSTING.md)。
+[Privacy](PRIVACY.md) · [Network](NETWORK.md) · [Optional SIWC](SIWC.md) · [MIT](LICENSE) · [Third-party notices](LICENSES.md)

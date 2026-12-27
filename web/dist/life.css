@@ -1,0 +1,21 @@
+.life-room { max-width:740px; margin-inline:auto; }
+.life-controls,.life-feedback { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-block:12px; }
+.life-controls input[type="search"] { flex:1 1 180px; }
+.life-card,.life-sheet { border:1px solid #e0eaf1; border-radius:22px; background:linear-gradient(145deg,#fffdf7,#edf5fa); padding:clamp(14px,4vw,28px); margin-block:12px; box-shadow:0 8px 24px #3d648714; overflow-wrap:anywhere; }
+.life-card h2,.life-sheet h2 { margin:0 0 8px; }
+.life-card p { white-space:pre-wrap; }
+.life-room small { color:#50677a; }
+.life-room button { min-height:40px; }
+.life-calendar { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
+.life-calendar button { padding:0; min-width:0; background:#edf5fa; color:#34576d; }
+.life-calendar button:disabled { opacity:.55; }
+.life-calendar button[aria-pressed="true"] { background:#bdd9ed; }
+.life-room dialog { width:min(90vw,680px); max-height:86dvh; overflow:auto; border:1px solid #d9e6ef; border-radius:22px; background:#fdfaf4; }
+.life-room dialog::backdrop { background:#203e5555; }
+.life-room label { display:grid; gap:4px; margin-block:8px; }
+.life-room input,.life-room textarea { min-width:0; max-width:100%; font:inherit; font-size:max(16px,1em); }
+.life-room textarea { width:100%; box-sizing:border-box; }
+.life-prose { line-height:1.8; max-width:66ch; white-space:pre-wrap; }
+.life-prose pre { overflow:auto; }
+.life-reply { background:#e5f1fa; border-radius:12px; padding:10px 14px; }
+.life-reply p { white-space:pre-wrap; }

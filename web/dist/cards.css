@@ -1,0 +1,24 @@
+.hub[data-room=us] h1{display:flex;align-items:center;justify-content:space-between}
+#cards-open,#pair-cards button{font:500 14px/1.45 system-ui;letter-spacing:normal;background:color-mix(in srgb,var(--wash,#dceaf5) 60%,#ffffffa8);color:var(--ink,#324f62);min-height:40px;border:1px solid #ffffffaa;border-radius:18px;padding:7px 14px;transition:transform .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#cards-open:active,#pair-cards button:active{transform:scale(.96)}
+#pair-cards{box-sizing:border-box;width:min(94vw,460px);max-height:86dvh;overflow:auto;overscroll-behavior:contain;border:1px solid white;border-radius:28px;background:#fcfdfeef;backdrop-filter:blur(10px);padding:20px 16px max(20px,env(safe-area-inset-bottom));color:var(--ink,#324f62);box-shadow:0 14px 52px #253f541c;font:15px/1.55 system-ui}
+#pair-cards::backdrop{background:#2b425033}
+#pair-cards header,.notice-toggle,#card-pool div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#pair-cards h2{font-size:20px;font-weight:500;margin:0}
+#pair-cards .profiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 8px;text-align:center}
+.profiles section{display:flex;align-items:center;flex-direction:column;gap:7px;min-width:0;overflow-wrap:anywhere}
+.profiles section>span,.profiles section img{width:68px;height:68px;display:grid;place-items:center;border-radius:50%;background:#e4eff6;font-size:22px}
+.profiles button{margin-top:auto}
+#pair-cards :is(b,strong){font-weight:500;max-width:100%}
+#pair-cards :is(label,small,p){font-size:13px;color:#516d80}
+#pair-cards input:not([type=checkbox]){width:100%;min-width:0;box-sizing:border-box;background:#ffffffd9;color:inherit;font:16px system-ui;border-radius:14px;padding:9px;border:1px solid #8aa6bc47;margin-bottom:6px}
+#pair-cards details,.notice-toggle{border-top:1px solid #6587a522;padding:12px 0}
+#pair-cards summary{cursor:pointer}
+#card-pool img{width:42px;height:42px;border-radius:50%}
+#card-pool div{margin:8px 0;overflow-wrap:anywhere}
+#card-pool button{flex:none}
+#pair-cards .notice-toggle{justify-content:start}
+#card-toast:not([hidden]){position:fixed;z-index:500;top:calc(env(safe-area-inset-top) + 62px);left:50%;transform:translateX(-50%);width:max-content;max-width:84vw;overflow-wrap:anywhere;border:1px solid #fff;padding:9px 16px;border-radius:18px;background:#fffbf6f2;color:#51697a;font-size:14px;pointer-events:none;box-shadow:0 4px 18px #35577814}
+#photo-grid button[data-local]{position:relative}
+#photo-grid button[data-local]::after{content:'仅本机';position:absolute;bottom:5px;right:5px;font:12px system-ui;background:#fffE;color:#46586b;padding:3px 7px;border-radius:10px}
+@media(prefers-reduced-motion:reduce){#cards-open:active,#pair-cards button:active{transform:none}}
